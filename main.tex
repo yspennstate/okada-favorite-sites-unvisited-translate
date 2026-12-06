@@ -1,0 +1,553 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pb}{\mathbb{P}}
+
+\title[Favorite sites with forbidden translates]{Favorite sites with forbidden translates for planar simple random walk}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+For simple symmetric random walk on $\Z^2$ and a finite nonempty set of forbidden offsets $H\subset\Z^2\setminus\{0\}$, let $M_H(n)$ be the maximal local time at time $n$ over visited sites $x$ whose translate $x+H$ is unvisited through time $n$. We answer Okada's first open problem in dimension two and his second in its deterministic-time form. First, for fixed or subpolynomial admissible patterns $H_n$ of bounded cardinality, $M_{H_n}(n)/(b_{H_n}\log n)\to 1$ almost surely, where $b_H=1/(-\log\Pb_0(T_0^+<T_H))$, and sites at level $\delta b_{H_n}\log n$ have count $n^{1-\delta+o(1)}$. Second, for offsets in $(n^\beta,2n^\beta]$ with $0<\beta<1/2$, we prove the upper bound $4\beta(1-\beta)/\pi$ in probability and almost surely along dyadic times, the sharp uniform lower bound $2\beta/\pi$, and the exact limit $1/\pi$ at exponent $\ge 1/2$, yet construct deterministic bounded-cardinality sequences in $(n^\beta,2n^\beta]$ for which $M_{H_n}(n)/(\log n)^2$ has no almost-sure limit (at most seven points for all $\beta\le 1/4$, and a singleton for $\beta>1/(4e)$).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}
+
+Let $(S_n)_{n\ge 0}$ be a simple symmetric random walk on $\Z^2$ started at $S_0=0$ under $\Pb_0$ (and started at $x$ under $\Pb_x$). Write
+\[
+ R_n = \{S_0, S_1, \ldots, S_n\}, \qquad K(n,x) = \sum_{k=0}^n \mathbf{1}_{\{S_k=x\}}
+\]
+for the range and local time through deterministic time $n$, and let $T_A = \inf\{k\ge 0 : S_k\in A\}$ and $T_A^+ = \inf\{k\ge 1 : S_k\in A\}$ denote hitting and first return times (writing $T_x, T_x^+$ for singletons). For $M\ge 1$, following Okada~\cite{Okada16survey}, let $\mathcal{H}(M)$ be the family of finite nonempty subsets $H\subset \Z^2$ such that $0\notin H$, $|H|\le M$, and $\Pb_0(T_x < T_H) > 0$ for every $x\notin H$; on $\Z^2$, the last condition is equivalent to $\Z^2\setminus H$ being connected. Given a subset $G\subset \Z^2$ and $H\in \mathcal{H}(M)$, the generalized $H$-boundary of $G$ is
+\[
+ \partial_H G = \{x\in G : (x+H)\cap G = \varnothing\}.
+\]
+The maximal local time on the $H$-boundary of the range at time $n$ is
+\[
+ M_H(n) = \max_{x\in \partial_H R_n} K(n,x)
+\]
+(set to $0$ if $\partial_H R_n=\varnothing$), and for $k\ge 1$ we denote the number of qualifying sites at level $k$ by
+\[
+ Z_n(k; H) = \#\{x\in \partial_H R_n : K(n,x)\ge k\}.
+\]
+Notice that $H$ specifies forbidden offsets relative to $x$, not a spatial restriction on $x$ itself.
+
+For the unrestricted planar walk, Dembo, Peres, Rosen, and Zeitouni~\cite{DPRZ01} proved the conjecture of Erd\H{o}s and Taylor~\cite{ET60}: almost surely,
+\begin{equation}\label{eq:dprz}
+ \lim_{n\to\infty} \frac{\max_{x\in \Z^2} K(n,x)}{(\log n)^2} = \frac{1}{\pi},
+ \qquad
+ \lim_{n\to\infty} \frac{\max_{x\in \Z^2} K(\tau_n,x)}{(\log n)^2} = \frac{4}{\pi},
+\end{equation}
+where $\tau_n$ is the first hitting time of the inner boundary of the disc $D(0,n)=\{z\in \Z^2 : |z|\le n\}$ (here $|\cdot|$ is the Euclidean norm). The first limit is \cite[Theorem~1.1]{DPRZ01}; Rosen~\cite{Rosen05} gave a random walk proof, and the second limit follows from the first because $\log\tau_n/\log n\to 2$ almost surely~\cite{Rosen05}. For the ordinary inner boundary of the range, whose size is of order $n/(\log n)^2$ in the plane~\cite{Okada16jmsj}, Okada~\cite{Okada16spa} established that the maximal local time scales linearly in $\log n$ in every dimension $d\ge 2$. In his survey~\cite{Okada16survey}, Okada stated, with proof sketches, corresponding limit laws for general fixed patterns $H\in\mathcal{H}(M)$ in dimensions $d\ge 3$ (Theorems~2.4 and~2.5) and posed two open problems in dimension two: Open Problem~1 asks for the planar analogues of those fixed-pattern theorems, while Open Problem~2 asks for the almost-sure asymptotics of $M_{H_n}(n)$ when the forbidden set $H_n$ recedes to infinity, especially when $H_n\subset D(0,2a_n)\setminus D(0,a_n)$ with $a_n = n^\beta$ and $0<\beta<1/2$.
+
+Frequently visited points of planar walks have been studied from several sides. Bass and Rosen~\cite{BR07} count the points visited at least $\alpha(\log n)^2/\pi$ times by time $n$; Jego~\cite{Jego20} and Abe and Biskup~\cite{AB22} relate thick points to the Gaussian free field; late points and pairs of favorite points are treated in~\cite{DPRZ06,Okada20}; and Dembo's lecture notes~\cite{Dembo05} describe the multiscale excursion method used below. For favorite sites in the sense of Erd\H{o}s and R\'ev\'esz see Shi and T\'oth~\cite{ST00} and Hao, Li, Okada and Zheng~\cite{HLOZ25}.
+
+We address both problems here. Our first result resolves Open Problem~1 in $d=2$ and extends it simultaneously to subpolynomial patterns.
+
+\begin{theorem}[Fixed and subpolynomial patterns]\label{thm:op1}
+Fix $m\ge 1$ and a deterministic sequence $d_n\ge 1$ with $\log(2+d_n)=o(\log n)$. For each nonempty $H\in \mathcal{H}(m)$, put
+\[
+ p_H = \Pb_0(T_0^+ < T_H), \qquad b_H = \frac{1}{-\log p_H}.
+\]
+Then almost surely, simultaneously over all sequences $(H_n)_{n\ge 1}$ with $H_n\in \mathcal{H}(m)$ and $H_n\subset D(0,d_n)$,
+\begin{equation}\label{eq:op1}
+ \lim_{n\to\infty} \frac{M_{H_n}(n)}{b_{H_n}\log n} = 1,
+ \qquad
+ \lim_{n\to\infty} \frac{\log Z_n(\lceil \delta b_{H_n}\log n\rceil; H_n)}{\log n} = 1-\delta
+ \quad (0<\delta<1).
+\end{equation}
+In particular, if $H_n=\{h_n\}$ is a singleton with $1\ll |h_n| = n^{o(1)}$, then $M_{\{h_n\}}(n) \sim (4/\pi)\log|h_n|\log n$ almost surely.
+\end{theorem}
+
+For fixed $H\in\mathcal{H}(m)$, taking $d_n$ constant gives the two-dimensional analogues of Theorems~2.4 and~2.5 of~\cite{Okada16survey}. When $H=\{e_1\}$ is a nearest-neighbor singleton, the planar potential kernel satisfies $a(e_1)=1$, so $p_{\{e_1\}}=1/2$ and $b_{\{e_1\}}=1/\log 2$, matching Okada's inner-boundary constant~\cite{Okada16spa}.
+
+We next turn to the subdiffusive annular regime $a_n = n^\beta$ with $0<\beta<1/2$. Write
+\[
+ C_\beta = \frac{4\beta(1-\beta)}{\pi}.
+\]
+More generally, given $m\ge 1$ and a deterministic $m$-point set $H_n=\{h_1,\ldots,h_m\}$ with $|h_i|=n^{\beta+o(1)}$ and $|h_i-h_j|=n^{\gamma_{ij}+o(1)}$ for $i\ne j$ (allowing $\gamma_{ij}=0$), set $\rho = 1-2\beta$, define the $m\times m$ matrix $Q$ by $Q_{ii}=1$ and $Q_{ij}=1-2\gamma_{ij}$ ($i\ne j$), and put
+\begin{equation}\label{eq:Qparams}
+ d = \min_{\substack{w_i\ge 0\\ \sum_{i=1}^m w_i = 1}} w^T Q w,
+ \qquad s = 1 - \frac{\rho}{d},
+ \qquad C = \frac{1 - \rho^2/d}{\pi}.
+\end{equation}
+For mutually separated offsets with $\gamma_{ij}=\beta$ for all $i\ne j$, the minimizer is uniform and $C$ reduces to
+\begin{equation}\label{eq:Cm}
+ C_m = \frac{1}{\pi}\left(1 - \frac{m\rho^2}{1+(m-1)\rho}\right),
+\end{equation}
+with $C_1 = C_\beta$. For two offsets separated by $n^{\gamma+o(1)}$, $\pi C = 1 - \rho^2/(1-\gamma)$. Using the simplex minimum avoids inverting a singular limiting matrix when offsets coalesce on the logarithmic scale.
+
+\begin{theorem}[Annular upper bounds and counts]\label{thm:upper}
+Fix $0<\beta<1/2$.
+\begin{enumerate}
+\item[(a)] Let $(H_n)$ be any deterministic sequence of nonempty sets contained in $(n^\beta, 2n^\beta] = \{h\in\Z^2 : n^\beta < |h|\le 2n^\beta\}$. Then for every $\epsilon>0$,
+\[
+ \Pb\{M_{H_n}(n) > (C_\beta+\epsilon)(\log n)^2\} \longrightarrow 0,
+\]
+and almost surely $\limsup_{j\to\infty} M_{H_{2^j}}(2^j)/(\log 2^j)^2 \le C_\beta$. If on each dyadic window $[2^j,2^{j+1})$ one can pick a witness $h_n\in H_n$ taking $(2^j)^{o(1)}$ distinct values, then almost surely
+\[
+ \limsup_{n\to\infty} \frac{M_{H_n}(n)}{(\log n)^2} \le C_\beta.
+\]
+\item[(b)] Under the $m$-point scaling assumptions above with parameters~\eqref{eq:Qparams}, for every $y\ge 0$ and $k_n=\max(1,\lceil y\log n\rceil)$,
+\begin{equation}\label{eq:L1count}
+ \frac{\log n}{n} Z_n(k_n; H_n) \longrightarrow \frac{s^2}{C} e^{-y/C}
+ \quad \text{in } L^1
+\end{equation}
+and almost surely along dyadic times $n=2^j$. On the quadratic logarithmic scale, for every fixed $\lambda>0$,
+\begin{equation}\label{eq:expcount}
+ \E Z_n(\lceil \lambda(\log n)^2\rceil; H_n) = n^{1-\lambda/C+o(1)}.
+\end{equation}
+In particular, $\limsup_{j\to\infty} M_{H_{2^j}}(2^j)/(\log 2^j)^2 \le C$ almost surely.
+\end{enumerate}
+\end{theorem}
+
+The next theorem gives the sharpest lower coefficient valid uniformly over bounded-cardinality annular patterns, as well as the exact limiting constant in the critical and superdiffusive regimes.
+
+\begin{theorem}[Uniform lower bound and exact critical regime]\label{thm:lower_crit}
+\begin{enumerate}
+\item[(a)] Fix $0<\beta<1/2$, $0<u<v<\infty$, and $m\ge 1$. Almost surely,
+\begin{equation}\label{eq:unif_lower}
+ \liminf_{n\to\infty}
+ \inf_{\substack{1\le |H|\le m\\ u n^\beta \le |h|\le v n^\beta\ (h\in H)}}
+ \frac{M_H(n)}{(\log n)^2} \ge \frac{2\beta}{\pi}.
+\end{equation}
+This coefficient is the largest lower bound valid for every fixed finite cardinality $m$, since $C_m \downarrow 2\beta/\pi$ as $m\to\infty$.
+\item[(b)] Almost surely, for every sequence of nonempty sets $H_n$ of uniformly bounded cardinality (the bound may depend on the walk; the statement for each fixed bound $m$ gives this one by a countable union over $m$),
+\begin{equation}\label{eq:crit}
+ \liminf_{n\to\infty} \frac{\log\min_{h\in H_n}|h|}{\log n} \ge \frac{1}{2}
+ \quad\Longrightarrow\quad
+ \lim_{n\to\infty} \frac{M_{H_n}(n)}{(\log n)^2} = \frac{1}{\pi}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Finally, we show that in the general form of Open Problem~2 for deterministic offset sequences inside $(n^\beta, 2n^\beta]$, the normalized maximum $M_{H_n}(n)/(\log n)^2$ need not have an almost-sure limit at any exponent $0<\beta<1/2$. For $0<\beta<1/2$, define
+\begin{equation}\label{eq:Lbeta}
+ L_\beta = \frac{4\beta}{\pi}\left(1 - \beta - \beta\log\frac{1}{2\beta}\right)
+ = \frac{4\beta^2}{\pi} + \int_{2\beta}^1 \frac{4\beta}{\pi}\left(1-\frac{\beta}{a}\right)\,da.
+\end{equation}
+
+\begin{theorem}[Non-existence of an almost-sure limit]\label{thm:counterex}
+Fix $0<\beta<1/2$.
+\begin{enumerate}
+\item[(a)] Let $K=\{0,e_1,\ldots,(m-1)e_1\}$ be a horizontal segment of $m\ge 1$ points, and let $H_n = h_n+K$ with $u n^\beta \le |h_n|\le v n^\beta$ deterministic. Then almost surely
+\begin{equation}\label{eq:cluster_lower}
+ \liminf_{j\to\infty} \frac{M_{H_{2^j}}(2^j)}{(\log 2^j)^2} \ge L_\beta,
+\end{equation}
+and the same lower bound holds in probability along all $n$. Since $L_\beta > 2\beta/\pi$, for $m$ large enough that $C_m < L_\beta$, alternating between $m$ rounded vertices of a regular polygon of radius $3n^\beta/2$ on even dyadic times and the translated segment $K$ on odd dyadic times yields a deterministic sequence $H_n\in\mathcal{H}(m)$ in $(n^\beta,2n^\beta]$ satisfying
+\[
+ \limsup_{j\to\infty} \frac{M_{H_{2^{2j}}}(2^{2j})}{(\log 2^{2j})^2} \le C_m
+ < L_\beta \le
+ \liminf_{j\to\infty} \frac{M_{H_{2^{2j+1}}}(2^{2j+1})}{(\log 2^{2j+1})^2}
+ \qquad \text{a.s.}
+\]
+Whenever $0<\beta\le 1/4$, cardinality $m=7$ already suffices ($C_7 < L_\beta$).
+\item[(b)] For $0<\beta<1/2$, there is a deterministic singleton sequence $H_n=\{h_n\}$ in $(n^\beta,2n^\beta]$ (sweeping a lattice disc inside each dyadic window) such that almost surely
+\[
+ \limsup_{j\to\infty} \frac{M_{H_{2^j}}(2^j)}{(\log 2^j)^2} \le C_\beta,
+\]
+while
+\begin{equation}\label{eq:sweep}
+ \limsup_{n\to\infty} \frac{M_{H_n}(n)}{(\log n)^2}
+ \ge
+ \begin{cases}
+  \dfrac{1}{\pi}, & \dfrac{1}{4}\le \beta < \dfrac{1}{2},\\[10pt]
+  \dfrac{4\beta}{\pi}\left(1 - \beta\log\dfrac{1}{4\beta}\right), & 0<\beta<\dfrac{1}{4}.
+ \end{cases}
+\end{equation}
+For $1/4\le \beta < 1/2$, the limsup equals $1/\pi$. The lower bound~\eqref{eq:sweep} strictly exceeds $C_\beta$ if and only if $\beta > 1/(4e)$, so a deterministic singleton already prevents almost-sure convergence throughout $1/(4e)<\beta<1/2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Two time variables and the far regime]\label{rem:twotimes}
+In the discussion following Open Problem~2 of~\cite{Okada16survey}, the printed conjecture for $a_n\ge n^{1/2+\epsilon}$ reads $M_{H_n}(n) = \max_{x\in \Z^2} K(\tau_n, x)$ eventually almost surely. By~\eqref{eq:dprz}, $\max_x K(n,x)/(\log n)^2\to 1/\pi$ whereas $\max_x K(\tau_n,x)/(\log n)^2\to 4/\pi$ almost surely, and $M_{H_n}(n)\le \max_x K(n,x)$, so the equality as printed fails eventually for every sequence $H_n$. Two readings remove the mismatch. With $n$ on both sides, the statement holds for $a_n\ge n^{1/2+\epsilon}$ for a simple reason: by the coordinate maximal Hoeffding inequality and Borel--Cantelli, $\max_{m\le n}|S_m|\le \sqrt{n}\log n$ eventually almost surely, so the diameter of $R_n$ is eventually smaller than every offset, every visited site qualifies, and $M_{H_n}(n)=\max_x K(n,x)$ eventually. With $\tau_n$ on both sides, the threshold $n^{1/2+\epsilon}$ matches the covered-disc exponent of~\cite{DPR07} on the exit-time clock, and the statement is a different one, about patterns indexed by the radius and observed at the random time $\tau_n$. The results of this paper are at deterministic times, with patterns indexed by time, and do not settle that reading.
+\end{remark}
+
+\begin{remark}[Regular prescriptions remain open]\label{rem:open}
+Theorem~\ref{thm:counterex} uses patterns that vary across time within the annulus. For a regular prescription such as the singleton $H_n=\{(\lfloor n^\beta\rfloor+1,0)\}$ with $0<\beta<1/2$, existence and value of the almost-sure limit of $M_{H_n}(n)/(\log n)^2$ remain open. Theorem~\ref{thm:upper}(a) and Theorem~\ref{thm:counterex}(a) bracket any almost-sure limiting coefficient, if one exists, inside $[L_\beta, C_\beta]$ (such a limit must equal its value along dyadic times, to which Theorem~\ref{thm:upper}(a) applies), where $C_\beta - L_\beta = (4\beta^2/\pi)\log(1/(2\beta)) > 0$.
+\end{remark}
+
+The paper is organized as follows. Section~\ref{sec:green} establishes the killed Green asymptotics and proves Theorem~\ref{thm:upper}. Section~\ref{sec:lower} proves Theorem~\ref{thm:lower_crit}, introducing the short-piece thick-site construction, conditional diagonal bridges, three-coloring remote-hit control, and local range-density bounds. Section~\ref{sec:counterex} proves the multiscale induction, the seven-point counterexample, and the singleton sweeps of Theorem~\ref{thm:counterex}. Section~\ref{sec:op1} proves Theorem~\ref{thm:op1}. Section~\ref{sec:numerics} records exact finite-lattice Green calculations and killed-walk numerical checks corroborating the finite-scale laws.
+
+\section{Green functions, killed return counts, and proof of Theorem~\ref{thm:upper}}\label{sec:green}
+
+Recall the planar potential kernel $a(z) = \sum_{k=0}^\infty (\Pb_0(S_k=0)-\Pb_0(S_k=z))$, which satisfies $a(0)=0$, $a(e_1)=1$, and
+\[
+ a(z) = \frac{2}{\pi}\log|z| + c_0 + O(|z|^{-2}) \qquad (z\ne 0),
+\]
+where $c_0 = (2\gamma + \log 8)/\pi$; see Lawler and Limic~\cite[Chapter~4, \S\S4.4 and~4.6]{LawlerLimic}. For a disc $D(0,R)$ with exit time $\sigma_R = \inf\{k\ge 0 : S_k\notin D(0,R)\}$, let $G_R(x,y) = \E_x\sum_{k=0}^{\sigma_R-1}\mathbf{1}_{\{S_k=y\}}$ denote the discrete-time killed Green function. It satisfies the potential-kernel identity
+\begin{equation}\label{eq:GR_id}
+ G_R(x,y) = \E_x[a(S_{\sigma_R}-y)] - a(x-y) \qquad (x,y\in D(0,R)).
+\end{equation}
+In particular, if $|x|, |y| = o(R)$, then $|S_{\sigma_R}-y| = R + O(|y|+1)$, so
+\[
+ G_R(x,x) = \frac{2}{\pi}\log R + O(1),
+ \qquad
+ G_R(x,y) = \frac{2}{\pi}\log\frac{R}{|x-y|} + O(1) \quad (x\ne y),
+\]
+with error terms uniform over $|x|,|y|\le R/2$.
+
+\subsection{Singleton upper bound}
+
+Fix $0<\beta<1/2$, a large integer $N$, and $R=\lceil \sqrt{N}\log N\rceil$. Writing the walk in the orthogonal diagonal coordinates $U_k = (S_k^{(1)}+S_k^{(2)})$ and $V_k = (S_k^{(1)}-S_k^{(2)})$, the projections $(U_k)$ and $(V_k)$ are independent one-dimensional simple symmetric random walks. By the maximal Hoeffding inequality in each coordinate, the probability that $\operatorname{diam}(R_{2N})\ge R$ is at most $C_0\exp(-c_0'(\log N)^2)$ for positive constants $C_0,c_0'$.
+
+Take a single offset $h\in\Z^2$ with $|h|\in (N^\beta, 2\cdot 2^\beta N^\beta]$, and kill the walk on hitting $h$ or exiting $D(0,R)$. Let $g$ be the mean number of visits to $0$ starting at $0$ before either killing event (counting time $0$). Applying the strong Markov property at the first hit of $h$ and using the symmetry $G_R(h,0)=G_R(0,h)$, the probability of hitting $h$ before $\sigma_R$ is $G_R(0,h)/G_R(h,h)$, and hence
+\begin{equation}\label{eq:g_single}
+ g = G_R(0,0) - \frac{G_R(0,h)^2}{G_R(h,h)}.
+\end{equation}
+Since $\log R = \frac{1}{2}\log N + O(\log\log N)$ and $\log|h| = \beta\log N + O(1)$, the potential-kernel asymptotics give $G_R(0,0), G_R(h,h) = \frac{1}{\pi}\log N + O(\log\log N)$ and $G_R(0,h) = \frac{1-2\beta}{\pi}\log N + O(\log\log N)$ uniformly over the annulus, whence
+\[
+ g = \frac{\log N}{\pi}\bigl(1 - (1-2\beta)^2 + o(1)\bigr) = (C_\beta + o(1))\log N.
+\]
+Restarting at each return to $0$, the visit count before hitting $h$ or exiting $D(0,R)$ is geometric on $\{1,2,\ldots\}$ with mean $g$, so the probability of at least $q$ visits is $(1-1/g)^{q-1}$.
+
+If at some $n\in [N,2N]$ a site $x$ has at least $q$ visits while $x+h$ is unvisited, then from its discovery time $i\le 2N$ the shifted walk $S_{i+k}-S_i$ makes at least $q$ visits to $0$ before hitting $h$; on the small-diameter event $\{\operatorname{diam}(R_{2N})<R\}$, it also makes them before $\sigma_R$. Dropping all constraints on the past and taking a union over the at most $2N+1$ discovery times gives
+\[
+ \Pb\{\exists\, x\in \partial_{\{h\}} R_n : K(n,x)\ge q\}
+ \le C_0 e^{-c_0'(\log N)^2} + (2N+1)(1-1/g)^{q-1}.
+\]
+With $q=\lceil (C_\beta+\epsilon)(\log N)^2\rceil$, the second term is $O_\epsilon(N^{-\delta})$ for $\delta = \epsilon/(2C_\beta)>0$, uniformly in $h$. Picking any $h_n\in H_n$ only enlarges the qualifying set, proving the convergence in probability and, by Borel--Cantelli on $N=2^j$, the dyadic almost-sure upper bound. If a witness $h_n\in H_n$ takes at most $N^{o(1)}$ distinct values on $[N,2N)$, a union bound over those witnesses preserves dyadic summability and yields the all-times upper bound of Theorem~\ref{thm:upper}(a).
+
+\subsection{Multi-point Green matrix, expectations, and concentration}
+
+Now suppose $H_n=\{h_1,\ldots,h_m\}$ satisfies the scaling hypothesis of Theorem~\ref{thm:upper}(b). Put $L_n=(\log n)/\pi$ and consider the two discs of radii
+\[
+ R_- = \lfloor \sqrt{n}/(\log n)^4\rfloor,
+ \qquad
+ R_+ = \lceil \sqrt{n}(\log n)^4\rceil.
+\]
+For either radius $R\in\{R_-, R_+\}$, write $G=G_R$, let $G_H$ be the $m\times m$ restriction of $G$ to $H_n$, and let $g$ be the mean visits to $0$ before hitting $H_n$ or exiting $D(0,R)$. By~\eqref{eq:GR_id}, $G(0,0)/L_n\to 1$, $G(0,h_i)/L_n\to \rho$, and $G_H/L_n\to Q$ entrywise.
+
+For each $h_i\in H_n$, let $e_i = \Pb_{h_i}(\sigma_R < T_{H_n}^+)$. Decomposing paths exiting $D(0,R)$ by their last visit to $H_n$ yields $G_H e = \mathbf{1}$. Let $D = \sum_{i=1}^m e_i$. Because $G_H$ is positive definite (as a principal submatrix of the inverse killed Dirichlet Laplacian) and $G_H(e/D) = (1/D)\mathbf{1}$, for any vector $v$ with $\sum v_i = 0$ the linear cross term $(e/D)^T G_H v$ vanishes, so the minimum of $w^T G_H w$ on the simplex $\Delta_m = \{w\ge 0 : \sum w_i = 1\}$ is uniquely attained at $w=e/D$ and equals $1/D$. Uniform convergence of $w^T (G_H/L_n) w \to w^T Q w$ on the compact simplex $\Delta_m$ implies $L_n D \to 1/d$. Since $0\le \gamma_{ij}\le \beta$, we have $Q_{ij}\ge \rho$ for $i\ne j$ and $Q_{ii}=1$, so $d \ge \rho + (1-\rho)/m > \rho$ and hence $s = 1 - \rho/d > 0$.
+
+Write $s_R = \Pb_0(\sigma_R < T_{H_n})$. A last-exit decomposition from $H_n$ gives
+\[
+ 1 - s_R = \sum_{i=1}^m G(0,h_i) e_i = (\rho + o(1)) L_n D \longrightarrow \frac{\rho}{d},
+\]
+so $s_R \to s$. By the strong Markov property at $T_{H_n}$,
+\[
+ G(0,0) - g = \E_0[G(S_{T_{H_n}}, 0)\,\mathbf{1}_{\{T_{H_n}<\sigma_R\}}]
+ = (\rho + o(1)) L_n (1-s_R),
+\]
+which gives $g/\log n \to (1-\rho^2/d)/\pi = C$. Letting $e_0 = \Pb_0(\sigma_R < T_{\{0\}\cup H_n}^+)$, a last-exit decomposition from $0$ on paths exiting before $H_n$ gives $g e_0 = s_R$ exactly, so $e_0 \sim s/(C\log n)$.
+
+Uniformly for $t\in [n/(\log n)^3, n]$, the probability of exiting $D(0,R_+)$ by time $t$ is superpolynomially small by maximal Hoeffding, and the probability of failing to exit $D(0,R_-)$ by time $t$ is superpolynomially small by iterating the uniform $O(R_-^2)$ mean exit-time bound (from the squared-displacement martingale $|S_k|^2 - k$) across $\lfloor t/(c_1 R_-^2)\rfloor$ consecutive blocks. Hence, writing $T^+=T_{\{0\}\cup H_n}^+$, we have $\Pb_0(T^+>t)\ge e_0(R_+)-\Pb_0(\sigma_{R_+}\le t)$ and $\Pb_0(T^+>t)\le e_0(R_-)+\Pb_0(\sigma_{R_-}>t)$, so the deterministic-time avoidance probability lies between the $R_+$ and $R_-$ values of $e_0$ up to superpolynomial error, and $\Pb_0(T_{H_n}>t) = s + o(1)$.
+
+For either radius $R\in\{R_-, R_+\}$, let $B_R$ be the event of at least $k$ visits to $0$ before $T_{H_n}\wedge\sigma_R$, and let $J_R = B_R \cap \{\sigma_R < T_{H_n}\}$. Then $\Pb_0(B_R) = p_R = (1-1/g_R)^{k-1}$ and, by the strong Markov property at the $k$-th visit, $\Pb_0(J_R) = p_R s_R$. For $k_n = \max(1,\lceil y\log n\rceil)$, both $p_{R_-}$ and $p_{R_+}$ tend to $e^{-y/C}$, and $B_{R_-}\subset B_{R_+}$, so $\Pb_0(B_{R_+}\setminus B_{R_-})=o(1)$. Outside $B_{R_+}\setminus B_{R_-}$ and the exceptional exit-time events, the deterministic-time event satisfies $J_{R_+}\cap B_{R_-}\subset\{K(t,0)\ge k_n,\ T_{H_n}>t\}\subset J_{R_-}$, so its probability tends uniformly to $s e^{-y/C}$.
+
+Counting sites $x\in\partial_{H_n} R_n$ by their first discovery time $i\in\{0,\ldots,n\}$, relative to $S_i$ the reversed prefix $(S_{i-j}-S_i)_{0\le j\le i}$ and forward suffix $(S_{i+j}-S_i)_{0\le j\le n-i}$ are independent planar simple random walks; $S_i$ is newly discovered and qualifies with $k$ visits if and only if the reversed prefix avoids $\{0\}\cup H_n$ on $[1,i]$ and the forward suffix visits $0$ at least $k$ times while avoiding $H_n$ on $[0,n-i]$. Summing over $i\in [n/(\log n)^3, n - n/(\log n)^3]$ (the edge windows contribute $O(n/(\log n)^3)$) gives
+\[
+ \E Z_n(k_n; H_n) = (1+o(1))\frac{n}{\log n}\frac{s^2}{C} e^{-y/C}.
+\]
+For $k = \lceil \lambda(\log n)^2\rceil$, both $p_{R_-}$ and $p_{R_+}$ equal $n^{-\lambda/C+o(1)}$. The upper bound in~\eqref{eq:expcount} drops past restrictions and uses $B_{R_+}$ plus early exit from $D(0,R_+)$. For the lower bound, restrict to $i\in [n/3,n/2]$, require the $k$-th visit before $T_{H_n}\wedge \sigma_{R_-}$ and within time $n/4$ (probability $p_{R_-}$ minus a superpolynomial error), and then require avoidance of $H_n$ for a further $n$ steps (probability $s+o(1)$); multiplying by the past factor $s/(C\log n)$ and summing over $i$ proves~\eqref{eq:expcount}. Markov's inequality and dyadic Borel--Cantelli give $\limsup_{j\to\infty} M_{H_{2^j}}(2^j)/(\log 2^j)^2 \le C$.
+
+To complete Theorem~\ref{thm:upper}(b), we prove $L^p$ concentration for~\eqref{eq:L1count}. Fix an even integer $p\ge 2$. Write $f_\ell(x)=\Pb_0(T_x\le \ell)$ and $U_\ell(x)=\sum_{j=0}^\ell \Pb_0(S_j=x)$. Strong Markov at $T_x\le \ell$ gives $f_\ell(x)U_\ell(0)\le U_{2\ell}(x)$, where $U_\ell(0)\asymp \log \ell$. Summing over $x$ yields $\sum_x f_\ell(x) = O(\ell/\log\ell)$. By symmetry and the planar return bound $\Pb_0(S_j=0)\le C_1/(1+j)$,
+\[
+ \sum_{x\in\Z^2} U_{2\ell}(x)^2 = \sum_{a,b=0}^{2\ell} \Pb_0(S_{a+b}=0) = O(\ell),
+\]
+so $\sum_x f_\ell(x)^2 = O(\ell/(\log\ell)^2)$. Ordering the first hits of a $p$-tuple of sites and applying the strong Markov property bounds the joint hitting probability by a sum over permutations of $p$-fold products of $f_\ell$; summing shows $\||R_\ell|\|_p = O_p(\ell/\log\ell)$. For two independent ranges $R_\ell^{(1)}, R_\ell^{(2)}$ and any shift $z\in\Z^2$, applying Cauchy--Schwarz to each pair of permutations in the product of joint-hitting bounds yields
+\begin{equation}\label{eq:range_inter}
+ \bigl\|\,|R_\ell^{(1)} \cap (z + R_\ell^{(2)})|\,\bigr\|_p = O_p\bigl(\ell/(\log\ell)^2\bigr)
+ \qquad \text{uniformly in } z.
+\end{equation}
+
+Partition $[0,n]$ into $B = \lfloor\sqrt{\log n}\rfloor$ consecutive pieces of lengths differing by at most $1$, with $\ell = \lceil n/B\rceil$. Let $Z^{(r)}$ be the local count on piece $r$ using the offsets $H_n$ and threshold $k_n$. These variables are independent, and since $\log\ell \sim \log n$, their expectations sum to the right-hand side of~\eqref{eq:L1count} times $n/\log n$. A site appearing in only one piece with no translate hit in any other piece contributes identically to $\sum_r Z^{(r)}$ and $Z_n(k_n; H_n)$. Any discrepancy comes from sites in $t\ge 2$ pieces (or with a translate in another piece), whose total absolute error is bounded by a constant times the sum over ordered pairs of distinct pieces of $|R^{(r_1)}\cap (z + R^{(r_2)})|$ for $z\in \{0\}\cup H_n \cup (-H_n)$. Reversing the earlier piece about its terminal endpoint and conditioning on the intervening displacement makes the two local ranges independent, so~\eqref{eq:range_inter} applies uniformly and the triangle inequality bounds the normalized $L^p$ discrepancy by $O_p(B/\log n)$. Meanwhile, each centered $Z^{(r)}-\E Z^{(r)}$ has $L^p$ norm $O_p(\ell/\log\ell)$; expanding the $p$-th moment of the independent sum, every nonzero term repeats each piece index at least twice, leaving $O_p(B^{p/2})$ terms and giving normalized $L^p$ norm $O_p(B^{-1/2})$. Combining both bounds proves $L^1$ convergence in~\eqref{eq:L1count}, and taking $p=8$ makes fixed-$\epsilon$ deviations summable over dyadic $n=2^j$, proving dyadic almost-sure convergence.
+
+\section{Uniform annular lower bound and exact critical regime}\label{sec:lower}
+
+\subsection{Proof of Theorem~\ref{thm:lower_crit}(a)}
+
+Fix $0<\beta<1/2$, $0<u<v<\infty$, $m\ge 1$, and $0<\lambda < 2\beta/\pi$. For dyadic $N=2^j$, set $r=N^\beta$. Cover the annulus $ur\le |h|\le 2^\beta vr$ by a fixed number (independent of $N$) of discs of radius $\epsilon r$ with centers at distances between $ur/2$ and $Ar$. There are finitely many menus consisting of up to $m$ such discs; write $H^*$ for the lattice points in the union of one menu. Taking $\epsilon$ sufficiently small in terms of $m$ and $u$, the enlarged discs exclude at most $m$ angular sectors of total angular length strictly less than $2\pi$, so there is a straight ray from $0$ to radius $4(A+1)r$ having a tube of width $cr$ disjoint from $H^*$, with constants and a finite list of ray directions uniform in $N$. It suffices to show that for each menu, with dyadically summable failure probability, there exists a site $x$ with at least $\lceil \lambda(\log N)^2\rceil$ visits by time $N$ such that $x+H^*$ is unvisited through time $2N$.
+
+\emph{Step 1: Short-piece thick site.} Choose $b<2\beta<a<1$ and $\delta>0$ so that
+\[
+ \kappa = \frac{\pi}{2\beta}\bigl(\lambda - (1-\delta)b^2/\pi\bigr)_+ < 1 - a,
+\]
+which is possible because $\lambda < 2\beta/\pi$. Put $T=\lfloor N^a\rfloor$. In a piece of length $T$, start observing at step $\lfloor T/3\rfloor$. By~\eqref{eq:dprz} applied to $\lfloor N^b\rfloor$ steps, with probability tending to $1$ some site reaches $k_0=\lfloor (1-\delta)b^2(\log N)^2/\pi\rfloor$ visits within $\lfloor N^b\rfloor$ steps; stop at the first such site $x$. Requiring spatial diameter at most $r/(\log N)^4$ up to this stopping time costs $o(1)$ by maximal Hoeffding. If $k_0 < k=\lceil \lambda(\log N)^2\rceil$, require the remaining $k-k_0$ returns to $x$ before exiting the disc $D(x, r/(\log N)^4)$; the killed mean there is $(2\beta/\pi + o(1))\log N$, so the extra returns have probability $N^{-\kappa+o(1)}$, and requiring them within $\lceil r^2\rceil$ steps changes this only by a superpolynomially small additive error. Stop at the final required visit. The observed segment stays within $o(r)$ of $x$.
+
+Relative to their starting points (both within $o(r)$ of $x$), the reversed prefix before $\lfloor T/3\rfloor$ and the forward suffix after the final required visit are independent walks. By the invariance principle (scaling space by $r$ and time by $r^2$), each traverses the fixed safe tube to distance at least $3(A+1)r$ in $O(r^2)$ steps with probability bounded below. Thereafter, optional stopping of the potential kernel $a(\cdot)$ on the concentric annulus between inner radius $(A+1)r$ and outer radius $\sqrt{T}(\log N)^2$ shows that avoiding the inner disc until reaching the outer circle has probability at least $c'/\log N$, while leaving the outer circle within time $T$ has superpolynomially small probability. Subtracting the free heat-kernel probability $O((\log N)^{-4})$ of ending within distance $\sqrt{T}/(\log N)^2$ of $x$ retains at least half the avoidance probability on each side. Thus a short piece yields a qualifying site $x$ at distance at least $\sqrt{T}/(\log N)^2$ from both piece endpoints with probability $p_N \ge N^{-\kappa-o(1)}$.
+
+\emph{Step 2: Long-piece survival.} Set $J=\lfloor\sqrt{\log N}\rfloor$ and partition $[0,N]$ into $J$ long pieces of length $L\asymp N/J$. Inside the middle half of the middle third of one long piece, test $B\asymp L/T = N^{1-a-o(1)}$ disjoint short pieces. Their success count $W$ is binomial with $\E W = Bp_N \to \infty$ since $\kappa < 1-a$. Given a successful short piece, the remaining reversed and forward segments inside the middle third start at distance at least $\sqrt{T}/(\log N)^2$ from $x$ and run for at least a fixed fraction of $L$ steps. Avoiding the disc $D(x,(A+1)r)$ through the middle third has probability bounded below by a fixed $c_1>0$ (using outer radius $\sqrt{N}(\log N)^2$, whose annulus escape limit is $(a/2-\beta)/(1/2-\beta)>0$). Requiring both endpoints of the middle third to lie at distance at least $d_0\sqrt{L}$ from $x$ subtracts $O(d_0^2)+O(1/L)$ by the heat kernel, leaving a fixed positive probability for small $d_0$. Let $V$ be the count of surviving short-piece indices; then $\E V \ge c_2 \E W$ and $\E V^2 \le \E W^2 = (\E W)^2 + O(\E W)$, so Cauchy--Schwarz gives $\Pb(V>0)\ge c_3>0$. Select one surviving candidate using only the relative increments of the middle third (and select the middle-third starting point as a dummy on failure). Given local success, the two outer thirds of the same long piece start at distance at least $d_0\sqrt{L}$ from the candidate and avoid $D(x,(A+1)r)$ with probability $1-o(1)$, because $\log(\sqrt{L}/r)\asymp \log N$. By independence across the $J$ long pieces, at least $c_4 J/2$ candidates succeed throughout their own long pieces except with probability at most $e^{-c_5 J}$.
+
+\emph{Step 3: Remote visits via conditional diagonal bridges and three-coloring.} Let $A_N$ be the cardinality of $R_{2N}$ enlarged by a disc of radius $b=\lceil \epsilon r\rceil + 2$. For $t=2N$, let $f_{t,b}(z)$ be the probability of hitting $D(z,b)$ by time $t$. After hitting $D(z,b)$, for each $j\in [4b^2,t]$ the planar local limit theorem gives probability at least $c b^2/j$ in the reachable parity inside $D(z,2b+2)$, yielding expected occupation at least $c b^2\log(t/b^2)$ during the next $t$ steps. Summing over $z$ through time $2t$ gives $O(tb^2)$, so $\sum_z f_{t,b}(z) = O(t/\log(t/b^2))$. Ordering the first hits of $p$ discs and enlarging each successive radius to $2b+2$ gives $\|A_N\|_p = O_p(N/\log N)$ for every fixed $p\ge 1$, since $\beta<1/2$.
+
+Fix any $p$ designated long-piece indices. Condition on the total displacements of all $J$ long pieces, the relative increments of the middle thirds of the designated pieces, and all increments outside the designated pieces (including $[N,2N]$). This conditioning determines the enlarged outside range $U$ (with $|U|\le A_N$ pathwise). Within each designated piece, only the combined displacement of its first and third thirds is fixed, and the candidate's spatial location is the piece's starting point plus the first-third displacement plus a known vector. Discarding the event of probability $O(Je^{-cL})$ where any piece's combined outer-third diagonal displacement exceeds half its length, each diagonal coordinate of the first-third displacement is an independent hypergeometric bridge of length $\asymp L$ with population proportion in $[1/4,3/4]$. Checking consecutive probability ratios to locate the mode and applying Stirling's formula bounds each one-dimensional maximum atom by $O(L^{-1/2})$, so the joint conditional maximum atom of each designated candidate's location is at most $C_2/L$, independently across the $p$ designated pieces (without conditioning on local success). Since a remote hit of $x+H^*$ puts $x$ in one of at most $m$ translates of $U$, the conditional probability that all $p$ designated candidates suffer an outside hit is at most $(C_2 m|U|/L)^p$. Integrating gives $O_p((J/\log N)^p)$ on the good bridge event.
+
+If at least $\eta J$ candidates have remote hits (from another long piece or $[N,2N]$), assign each such candidate one offending piece and draw an undirected edge to the offender whenever it lies among these $\lceil \eta J\rceil$ pieces. Every induced subgraph has at most as many edges as vertices, hence has minimum degree at most $2$, so the graph is $3$-colorable and contains an independent set of size at least $\eta J/3$. Every $p$-subset of this independent set has all $p$ candidates offended from outside the subset, yielding at least $c_{p,\eta} J^p$ such designations. Summing the fixed-designation bound over all $\binom{J}{p}$ subsets and dividing by $c_{p,\eta} J^p$ bounds the probability of $\ge \eta J$ remote hits by $O_{p,\eta}((J/\log N)^p) + O(Je^{-cL})$. Taking $\eta < c_4/2$ and $p=6$ makes all failure probabilities summable over dyadic $N$ (since $J/\log N \asymp (\log N)^{-1/2}$). A countable sequence $\lambda\uparrow 2\beta/\pi$ proves~\eqref{eq:unif_lower}.
+
+\subsection{Proof of Theorem~\ref{thm:lower_crit}(b)}
+
+Fix $m\ge 1$ and $0<\lambda<1/\pi$. Choose $b<2\alpha<1$ so that $b^2/\pi > \lambda$ and $2m(1-2\alpha) < 1/2$. For dyadic $N$, partition $[0,N]$ into $J = \lceil (\log N)^2\rceil$ pieces of length $L\asymp N/J$. In each piece, pick a favorite site of a centered deterministic subinterval of $\lfloor N^b\rfloor$ steps within its middle third using a translation-invariant tie rule. With probability tending to $1$, its local time exceeds $\lambda(\log N)^2$ and the subinterval diameter is at most $N^{b/2}\log N = o(N^\alpha)$. For any fixed pattern $H$ of at most $m$ offsets of length at least $N^\alpha$, the unobserved walks on the two sides start at distance at least $N^\alpha/2$ from each site in $x+H$ and hit a given site within $2N$ steps with probability at most $1-2\alpha+o(1)$ (stopping at radius $\sqrt{N}(\log N)^2$ and applying the potential kernel). By the union bound over $2m$ side-offset pairs, the candidate qualifies through its whole piece with probability bounded below uniformly in $H$, so at least $cJ$ pieces qualify locally except with probability at most $e^{-c'J}$.
+
+To handle a union over all $O_m(N^{2m})$ patterns of radius at most $2N$, we establish a common local range-density event. Put $D = (\log N)^{1/16}$. We claim that except with dyadically summable probability,
+\begin{equation}\label{eq:density}
+ \max_{\text{pieces}} \operatorname{diam}(\text{piece}) \le D\sqrt{L},
+ \qquad
+ \sup_{z\in\Z^2} |R_{2N}\cap D(z, D\sqrt{L})| \le L(\log N)^{-1/2}.
+\end{equation}
+Extending the length-$L$ partition through $2N$, the diameter bound fails with probability $O(Je^{-cD^2})$. By the ordered-hits moment bound of Section~\ref{sec:green}, each piece has range-size $L^p$ norm $O_p(L/\log L)$; taking an even $p>64$, every piece has at most $L(\log N)^{-15/16}$ sites except with probability $O_p(J(\log N)^{-p/16})$. On the diameter event, all pieces meeting $D(z,D\sqrt{L})$ have starts within $2D\sqrt{L}$ of $z$, hence within $4D\sqrt{L}$ of the earliest such start. At lag $k\ge 1$ pieces, the planar heat-kernel bound gives probability at most $\min(1, C_3 D^2/k)$ of starting within $4D\sqrt{L}$ of a fixed point, so ordering $p$ visit indices bounds the $p$-th moment of the number of later nearby starts by $p![C_3 D^2(1+\log(2J))]^p$. A union bound over $2J$ starts shows that every ball meets at most $(\log N)^{1/4}$ pieces except with dyadically summable probability, giving at most $L(\log N)^{-11/16}$ sites per ball and proving~\eqref{eq:density}.
+
+Fix a pattern $H$ (dropping offsets of norm $>2N$, which cannot be hit by $R_{2N}$) and a designated subset of $p' = \lfloor cJ/3\rfloor$ pieces. Condition as in Step~3 above. Impose the measurable condition that the known outside range satisfies the density bound of~\eqref{eq:density}, and restrict each designated candidate to lie within $D\sqrt{L}$ of its piece start (both hold on~\eqref{eq:density}). On good bridge data, each designated candidate has conditional probability at most $C_2 m (\log N)^{-1/2}$ of having an outside hit, independently across the $p'$ indices. By three-coloring and summing over at most $2^J$ subsets of size $p'$, the probability of $\ge cJ$ remote hits jointly with~\eqref{eq:density} and good bridges is at most $2^J (C_2 m (\log N)^{-1/2})^{\lfloor cJ/3\rfloor} \le \exp(-c'' J\log\log N)$. Because $J=\lceil(\log N)^2\rceil$, both this bound and $e^{-c'J}$ overwhelm the polynomial factor $O_m(N^{2m})$, while~\eqref{eq:density} and the bad-bridge event $O(Je^{-cL})$ are charged once. Taking $\lambda\uparrow 1/\pi$ together with~\eqref{eq:dprz} proves~\eqref{eq:crit}.
+
+\begin{remark}[Supporting-line bound]\label{rem:support}
+When every offset $h\in H_n$ satisfies $u_n\cdot h\ge r_n$ for a unit vector $u_n$ with $\liminf \log r_n/\log n\ge \beta \in (0,1/2]$, an elementary argument yields $\liminf M_{H_n}(n)/(\log n)^2 \ge 4\beta^2/\pi$ simultaneously for all such choices (including random ones). For $0<b<a<2\beta$, every length-$\lfloor N^a\rfloor$ interval in $[0,2N]$ has diameter at most $N^{a/2}\log N < r_n$ and contains a site with $(1/\pi-\epsilon)(\log N^b)^2$ visits (splitting into $\lfloor N^{a-b}\rfloor$ independent blocks of length $\lfloor N^b\rfloor$). Taking an interval containing a maximizer of $u_n\cdot S_j$ places every $x+h$ beyond the supporting line, giving $b^2/\pi \uparrow 4\beta^2/\pi$. At $\beta=1/2$, this gives an independent proof of~\eqref{eq:crit} for singletons.
+\end{remark}
+
+\section{Multiscale induction and proof of Theorem~\ref{thm:counterex}}\label{sec:counterex}
+
+\subsection{Scale-step lemma and clustered segments}
+
+Fix $0<\beta<1/2$, $m\ge 1$, and the horizontal segment $K=\{0,e_1,\ldots,(m-1)e_1\}$, with deterministic offsets $H_n = h_n + K$ satisfying $u n^\beta \le |h_n| \le v n^\beta$. Measure all local-time thresholds in units of $(\log N)^2$ even on sub-horizons $N^a$. For $2\beta < a \le 1$, applying the killed Green calculation of Section~\ref{sec:green} at horizon $N^a$ and disc radius $N^{a/2}/(\log N)^4$, all entries of the limiting $m\times m$ trap matrix $Q$ equal $1$ (since $K$ has bounded diameter), so its simplex minimum is $d=1$ and the killed mean at the origin is $(C(a)+o(1))\log N$, where
+\[
+ C(a) = \frac{4\beta}{\pi}\left(1 - \frac{\beta}{a}\right).
+\]
+
+\begin{lemma}[Scale step]\label{lem:scalestep}
+Fix $2\beta < a < A \le 1$. Suppose that for every fixed $c>0$ and every deterministic sequence $H_N=h_N+K$ with $u N^\beta \le |h_N|\le v N^\beta$, we have $\Pb\bigl(M_{H_N}(\lfloor cN^a\rfloor) < (F-\epsilon)(\log N)^2\bigr)\to 0$ for every $\epsilon>0$. Then $\Pb\bigl(M_{H_N}(\lfloor c'N^A\rfloor) < (F+(A-a)C(a)-\epsilon)(\log N)^2\bigr)\to 0$ for every fixed $c'>0$ and every $\epsilon>0$, with dyadically summable failure probability at every strictly smaller threshold.
+\end{lemma}
+
+\begin{proof}
+Fix $F'<F$ and $w\ge F'$ with $\kappa = (w-F')/C(a) < A-a$. Put $T=\lfloor N^a\rfloor$. Inside a short piece of length $T$, start a fresh observation at $\lfloor T/4\rfloor$. Within the next $\lfloor T/4\rfloor$ steps, stop at the first time a site $x$ reaches $\lceil F'(\log N)^2\rceil$ visits within the observation while $x+H_N$ has been avoided during the observation; by hypothesis this occurs with probability tending to $1$. From that stopping time, require the additional visits needed to reach $w(\log N)^2$ before hitting $x+H_N$ or exiting $D(x, N^{a/2}/(\log N)^4)$, and within $T/8$ further steps. By the geometric return distribution and the disc exit-time bound, this occurs with probability $N^{-\kappa+o(1)}$.
+
+We next protect $x+H_N$ on both the reversed initial quarter (whose start is outside $x+H_N$ because it belonged to the successful observation) and the forward suffix after the final required visit. Because the finite segment $K$ has connected complement, from any site outside $x+H_N$ within distance $4(m+1)$ of it there is a bounded-length path avoiding $x+H_N$ to distance at least $4(m+1)$. From there, optional stopping of the potential kernel on the annulus between a fixed inner disc around $x+H_N$ and outer radius $\sqrt{T}(\log N)^2$ yields avoidance through the remaining time (between $T/8$ and $T$) with probability at least $c_m/\log N$, and subtracting the free endpoint probability $O((\log N)^{-4})$ keeps both short-piece endpoints at distance at least $\sqrt{T}/(2(\log N)^2)$ from $x+H_N$ (and hence from $x$). Thus a short piece succeeds with probability at least $N^{-\kappa-o(1)}$.
+
+Now run the long-piece argument of Section~\ref{sec:lower} at horizon $c'N^A$ with $J=\lfloor \sqrt{\log N}\rfloor$. Each middle third contains $N^{A-a-o(1)}$ disjoint short trials, whose mean success count diverges since $\kappa < A-a$. From separated short-piece endpoints, avoiding $D(x, (v+2)N^\beta)$ up to the long-piece horizon has positive limiting probability $(a/2-\beta)/(A/2-\beta)$, so the second-moment survival step, outer-third protection, and conditional diagonal-bridge remote-hit bound apply (the range enlarged by the fixed segment $K$ has $p$-th norm $O_p(N^A/\log N)$). Taking $p=6$ yields dyadically summable failure probability $O((\log N)^{-3})+O(e^{-c\sqrt{\log N}})$. Letting $F'\uparrow F$ proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:counterex}(a)]
+To initialize the induction, for any $a_0 > 2\beta$, applying Theorem~\ref{thm:lower_crit}(a) at time $cN^{a_0}$ (where the offset exponent relative to $N^{a_0}$ is $\beta/a_0$) gives lower coefficient $(2(\beta/a_0)/\pi) a_0^2 = 2\beta a_0/\pi$ in units of $(\log N)^2$. Applying Lemma~\ref{lem:scalestep} along a finite partition $a_0 < a_1 < \cdots < a_k = 1$ yields the lower bound $2\beta a_0/\pi + \sum_{r=0}^{k-1}(a_{r+1}-a_r)C(a_r)$, which is the left Riemann sum of the increasing function $C(a)$. Refining the partition along a countable sequence and letting $a_0\downarrow 2\beta$ gives~\eqref{eq:cluster_lower} with
+\[
+ L_\beta = \frac{4\beta^2}{\pi} + \int_{2\beta}^1 \frac{4\beta}{\pi}\left(1-\frac{\beta}{a}\right)\,da
+ = \frac{4\beta}{\pi}\left(1 - \beta - \beta\log\frac{1}{2\beta}\right) > \frac{2\beta}{\pi}.
+\]
+(Notice that even a single step from $a=\sqrt{2\beta}$ already gives $(2\beta/\pi)[1+(1-\sqrt{2\beta})^2] > 2\beta/\pi$.)
+
+Choose $m\ge 1$ large enough that $C_m < L_\beta$. On even dyadic times $n=2^{2j}$, let $H_n$ consist of $m$ lattice points approximating the vertices of a regular $m$-gon of radius $3n^\beta/2$; on odd dyadic times $n=2^{2j+1}$ and all non-dyadic times, let $H_n = (\lfloor 3n^\beta/2\rfloor, 0) + K$. Both patterns lie in $(n^\beta, 2n^\beta]$ and belong to $\mathcal{H}(m)$ for all large $n$ (the polygon vertices are mutually more than four steps apart, so paths detour any deleted vertex locally). Applying Theorem~\ref{thm:upper}(b) along the full polygon sequence and~\eqref{eq:cluster_lower} along the full segment sequence gives the separated subsequential bounds almost surely.
+
+Finally, for $0<\beta\le 1/4$, put $c=2\beta\le 1/2$. Then
+\[
+ \frac{\pi L_\beta}{c} = 1 + (1 - c + c\log c),
+ \qquad
+ \frac{\pi C_m}{c} = 1 + \frac{1-c}{c + m(1-c)} < 1 + \frac{1}{m}.
+\]
+Because $c\mapsto 1 - c + c\log c$ is decreasing on $(0,1)$, for $c\le 1/2$ its minimum is $(1-\log 2)/2$. From the odd-power series for $2\operatorname{atanh}(1/3)$, $\log 2 < 2/3 + 1/36 = 25/36 < 5/7$, so $(1-\log 2)/2 > 1/7$. Hence $C_7 < L_\beta$ throughout $0<\beta\le 1/4$.
+\end{proof}
+
+\subsection{Deterministic singleton sweeps}
+
+\begin{proof}[Proof of Theorem~\ref{thm:counterex}(b)]
+Fix $0<\beta<1/2$, choose $2^\beta < c < 2$ and $0 < d < \min(c-2^\beta, 2-c)/2$. On each dyadic window $[N,2N)$ ($N=2^j$), let $\mathcal{A}_N$ be the lattice disc of radius $dN^\beta$ centered at $(\lfloor cN^\beta\rfloor, 0)$. Since $|\mathcal{A}_N| = O(N^{2\beta}) = o(N)$, we may define a deterministic singleton sequence $H_n=\{h_n\}$ by listing each element of $\mathcal{A}_N$ once in lexicographic order during the first $|\mathcal{A}_N|$ times of $[N,2N)$ and repeating the first element for the rest of the window. Every $h_n$ lies in $(n^\beta, 2n^\beta]$ for all large $N$. By Theorem~\ref{thm:upper}(a) applied to the specific deterministic offset prescribed at $N=2^j$, $\limsup_{j\to\infty} M_{H_{2^j}}(2^j)/(\log 2^j)^2 \le C_\beta$ almost surely.
+
+\emph{Case 1: $1/4 < \beta < 1/2$.} Let $x_N$ be an unrestricted favorite site at time $N$, so $K(N,x_N) = (1/\pi + o(1))(\log N)^2$ almost surely by~\eqref{eq:dprz}. By Dembo, Peres, and Rosen~\cite[Theorem~1.1]{DPR07}, the largest lattice disc completely covered anywhere by the walk up to time $2N$ has radius $(2N)^{1/4+o(1)}$ almost surely. Since $\beta > 1/4$, the translated disc $x_N + \mathcal{A}_N$ cannot be completely covered by time $2N$ for all large $N$, so there exists $h\in \mathcal{A}_N$ with $x_N + h \notin R_{2N}$. At the time $n_h\in [N,2N)$ when the sweep prescribes $h_{n_h}=h$, the site $x_N+h$ is still unvisited (backward monotonicity of avoidance) and $K(n_h, x_N)\ge K(N, x_N)$. Since $\log n_h/\log N\to 1$, this gives $\limsup_n M_{H_n}(n)/(\log n)^2 = 1/\pi$ almost surely.
+
+\emph{Case 2: $0 < \beta \le 1/4$.} It suffices to produce, with dyadically summable failure probability, a site $x$ with the required local time by time $N$ and \emph{some} offset $h\in \mathcal{A}_N$ such that $x+h\notin R_{2N}$; at its sweep time $n_h\in [N,2N)$, $(x,h)$ witnesses $M_{H_{n_h}}(n_h)\ge K(N,x)$. Fix $2\beta < a_0 < 4\beta$ (so $a_0<1$). At any fixed multiple of time $N^{a_0}$, an unrestricted favorite site has local time $(a_0^2/\pi + o(1))(\log N)^2$, and since $a_0/4 < \beta$, the covered-disc theorem~\cite[Theorem~1.1]{DPR07} guarantees that its translate of $\mathcal{A}_N$ contains an unvisited point with probability tending to $1$. Thus the existential-offset lower coefficient $a_0^2/\pi$ holds in probability at every fixed multiple of $N^{a_0}$.
+
+We propagate this existential bound from $a_0$ to $1$ using the scale-step argument of Lemma~\ref{lem:scalestep}. Inside each short-piece observation, stop at the first time a pair $(x,h)$ with $h\in \mathcal{A}_N$ attains the initial threshold $F'(\log N)^2$ with $x+h$ unvisited during the observation, breaking ties by a fixed translation-invariant rule. Retain this same $h$ for all extra returns and for both short-piece protection intervals; the killed mean $(C(a)+o(1))\log N$ is uniform over $h\in \mathcal{A}_N$. In extending to the middle third, avoiding $D(x,(v+2)N^\beta)$ protects every retained $h\in \mathcal{A}_N$. In the conditional bridge estimate for a designated piece, the retained offset $h$ is determined by the relative increments of the middle third, so the location $x+h$ is still the first-third bridge displacement plus a known vector and retains the same $C_2/L$ maximum-atom bound, testing intersections against the ordinary outside range $R_{2N}$ (including $[N,2N]$) with no union over offsets. Iterating along a finite partition from $a_0$ to $1$ and sending $a_0\uparrow 4\beta$ along a countable sequence yields
+\[
+ \limsup_{n\to\infty} \frac{M_{H_n}(n)}{(\log n)^2}
+ \ge \frac{(4\beta)^2}{\pi} + \int_{4\beta}^1 \frac{4\beta}{\pi}\left(1-\frac{\beta}{a}\right)\,da
+ = \frac{4\beta}{\pi}\left(1 - \beta\log\frac{1}{4\beta}\right) \qquad \text{a.s.}
+\]
+At $\beta=1/4$, this equals $1/\pi$, matching the unrestricted upper bound. Subtracting $C_\beta$ gives
+\[
+ \frac{4\beta}{\pi}\left(1 - \beta\log\frac{1}{4\beta}\right) - \frac{4\beta(1-\beta)}{\pi}
+ = \frac{4\beta^2}{\pi}\left(1 - \log\frac{1}{4\beta}\right),
+\]
+which is strictly positive if and only if $\beta > 1/(4e)$.
+\end{proof}
+
+\section{Fixed and subpolynomial patterns: proof of Theorem~\ref{thm:op1}}\label{sec:op1}
+
+Fix $m\ge 1$ and $d_n\ge 1$ with $\log(2+d_n)=o(\log n)$. For a dyadic window $[N,2N]$, set $D = \max_{N\le n\le 2N} d_n + 2 = N^{o(1)}$. The number of admissible sets $H\in \mathcal{H}(m)$ inside $D(0,d_n)$ is $N^{o(1)}$. For every $H\in \mathcal{H}(m)$, since $0\notin H$ and $\Z^2\setminus H$ is connected, some neighbor of $0$ lies outside $H$ (allowing a two-step return of probability $1/16$) and a simple path from $0$ reaches $H$ before returning to $0$, so $1/16 \le p_H < 1$.
+
+\emph{Upper bounds.} For any fixed admissible $H$ and $k\ge 1$, counting qualifying sites on $[N,2N]$ by their discovery time and discarding all past restrictions shows that the expected number of sites ever qualifying with at least $k$ visits during $[N,2N]$ is at most $(2N+1)p_H^{k-1}$. At $k=\lceil \delta b_H\log N\rceil$, this expectation is $O(N^{1-\delta})$. A union over the $N^{o(1)}$ patterns, Markov's inequality with arbitrary small power slack, and dyadic Borel--Cantelli give the upper count exponent in~\eqref{eq:op1}, and taking $\delta>1$ gives the upper bound for $M_{H_n}(n)/(b_{H_n}\log n)$.
+
+\emph{Short-piece estimate.} Fix $0<\delta<1$, $0<a<1-\delta$, $T=\lfloor N^a\rfloor$, and threshold $k=\lceil \delta b_H\log(2N)\rceil$. Okada~\cite{Okada16survey} names the lack of asymptotics for the individual non-return probabilities $\Pb_i(T_H\ge n)$, $i\in H$, whose sum is known by Kesten and Spitzer~\cite{KS63}, as the obstacle to Open Problem~1; the argument below avoids them by killing the walk at a radius $R$ much smaller than $\sqrt T$. Let $g = 1/(1-p_H)$ be the infinite-plane Green function at $0$ killed on $H$, and let $g_R$ be its counterpart killed on both $H$ and exit from $D(0,R)$ with $R = \lfloor \sqrt{T}/(\log N)^4\rfloor$. For a single trap $h\ne 0$, the infinite-plane killed Green function is $G_{\{h\}}(z,0) = a(z-h) + a(h) - a(z)$ (see~\cite[Chapter~4]{LawlerLimic}), which gives $g = 2a(h)$ for singletons. For general $H$, let $r_0 = \min_{h\in H}|h|$. Comparing $g$ above with killing at a nearest point $h_0\in H$ and below with killing on the circle of radius $r_0$ gives $g\asymp 1 + \log(1+r_0)$ with absolute constants. Since $D=o(R)$, on the exit circle $\partial D(0,R)$ we have $G_{\{h_0\}}(z,0) = O(1+\log(1+r_0))$, and optional stopping of $a(S_k-h_0)$ before $T_{h_0}\wedge \sigma_R$ bounds $\Pb_0(\sigma_R < T_H) \le \Pb_0(\sigma_R < T_{h_0}) = O((1+\log(1+r_0))/\log R)$. By the strong Markov property at $\sigma_R$,
+\[
+ 0 \le g - g_R \le \Pb_0(\sigma_R < T_H)\max_{z\in \partial D(0,R)} G_{\{h_0\}}(z,0)
+ \le \frac{C_4(1+\log(1+r_0))^2}{\log R} = o(g)
+\]
+uniformly over all $H\subset D(0,D)$. Because the two-step return remains inside $D(0,R)$, $p_R = 1-1/g_R \ge 1/16$ (i.e.\ $g_R\ge 16/15$). Writing $f(u)=-\log(1-1/u)$, the elasticity $|u f'(u)/f(u)| = 1/((u-1)f(u))$ is bounded on $[16/15,\infty)$, so $(-\log p_R)/(-\log p_H) = 1+o(1)$ uniformly.
+
+In a short piece of length $T$, select $x = S_{\lfloor T/3\rfloor}$. Accumulating $k$ visits to $x$ before hitting $x+H$ or exiting $D(x,R)$, and within $T/4$ further steps, has probability $p_R^{k-1}$ minus a superpolynomial error, which is at least $N^{-\delta-o(1)}$ uniformly. Relative to $x$, the reversed prefix before $\lfloor T/3\rfloor$ and the forward suffix after the $k$-th visit are independent walks started at $0$. Choose a ray separated in angle by at least a positive constant depending only on $m$ from the directions of all points in $H$; an open cone around this ray is trap-free. Among $m+1$ consecutive sufficiently large fixed square rims around $0$, at least one is trap-free, so since $\Z^2\setminus H$ is connected, any excursion outside that square can be rerouted along the free rim, producing a simple trap-avoiding path of uniformly bounded length from $0$ to a lattice point deep inside the cone at a fixed large radius. From there, inside the cone, a sequence of $O(1+\log D)$ doubled-scale tube transitions (each lasting a fixed multiple of its squared starting radius and having probability bounded below by the invariance principle) reaches distance at least $4D$ in total time $O_m(D^2+1)=o(T)$ with probability at least $\exp(-C_m(1+\log D)) = N^{-o(1)}$. From distance $4D$, avoiding $D(0,2D)$ through the remaining $\asymp T$ steps has probability at least $c'/\log N$ by the annulus potential-kernel bound, and subtracting the endpoint heat-kernel probability $O((\log N)^{-4})$ at this last stage keeps both endpoints at distance at least $\sqrt{T}/(\log N)^2$ from $x$. Thus each short piece succeeds with probability at least $N^{-\delta-o(1)}$ uniformly in $H$.
+
+\emph{Simultaneous lower count.} Use the partition of $[0,N]$ into $J=\lceil(\log N)^2\rceil$ pieces of length $L\asymp N/J$ and the common local density event~\eqref{eq:density}. Inside the middle half of a long piece's middle third, test disjoint short pieces; their success count $W$ is binomial with mean at least $N^{1-a-\delta-o(1)}$. For each successful short piece, the remaining walks in the middle third avoid $D(x,2D)$ with probability bounded below (the annulus escape limit from $\sqrt{T}/(\log N)^2$ tends to $a>0$ since $\log D=o(\log N)$) and end at distance at least $d_0\sqrt{L}$ from $x$ for small $d_0>0$. Let $V$ be the number of surviving short-piece indices; then $\E V \ge c \E W$ and $\E V^2 \le \E W^2$, so Cauchy--Schwarz gives $\Pb(V \ge c\E W/2)\ge c'>0$. For any $\epsilon>0$ with $a+\delta+\epsilon<1$, set $K=\lfloor N^{1-a-\delta-\epsilon}\rfloor$. Select the first $K$ surviving indices in time order (marking the list invalid and using the middle-third start as a dummy on failure). Every list entry's location is determined by relative middle-third increments.
+
+For each fixed rank $j\le K$, a valid entry avoids $x+H$ on the two outer thirds of its long piece with probability $1-o(1)$, so at least $c_1 J$ pieces qualify locally at rank $j$ except with probability $e^{-c_2 J}$. Applying the conditional density-and-bridge remote-hit bound from Section~\ref{sec:lower} to rank $j$ shows that at least $c_3 J$ candidates at rank $j$ survive all other pieces and $[N,2N]$ except on the common bad events or an event of probability $e^{-c_4 J}$. Since $K\le N$ and the number of patterns is $N^{o(1)}$, a union bound over all ranks and patterns preserves dyadic summability (charging the common events once). This gives at least $c_3 JK$ short-piece indices with an eligible site by time $N$ whose translate stays unvisited through $2N$. Since each short piece selects $x$ at its own interior time, any single lattice site can appear at most $\max_x K(2N,x) = O((\log N)^2)$ times almost surely by~\eqref{eq:dprz}. Thus $Z_n(k; H_n) \ge N^{1-a-\delta-\epsilon-o(1)}$ for all $n\in [N,2N]$ and all admissible $H_n$. Taking countable $a,\epsilon\downarrow 0$, rational $\delta$ with monotonicity, and finally $\delta\uparrow 1$ for the maximum proves~\eqref{eq:op1}. For a diverging subpolynomial singleton, $g=2a(h_n)\sim (4/\pi)\log|h_n|$ gives $b_{\{h_n\}} = 1/(-\log(1-1/g))\sim (4/\pi)\log|h_n|$.
+
+\section{Finite-size numerical checks}\label{sec:numerics}
+
+To check the finite-scale killed Green identities and discovery-clock formulas against direct lattice computations, we performed three independent numerical checks. The programs and their outputs are in the repository named under Data and code availability: \texttt{green.py} and \texttt{check\_annular\_green.py} for the first check, \texttt{finite\_clock.py} and \texttt{check\_discovery.py} for the second, and \texttt{square\_jumps.cpp}, \texttt{killed\_walk.cpp}, \texttt{spectral.py} and \texttt{compare.py} for the third and for Table~\ref{tab:num}.
+
+First, for the disc (here the open disc $\{|z|<R\}$; with the closed disc the values below change in the fifth significant digit), direct sparse linear solves of the killed Dirichlet Laplacian on $D(0,R)\setminus\{h\}$ agree to all printed digits with the Schur-complement formula~\eqref{eq:g_single}: $g=2.862927$ at $(R,|h|)=(80,4)$, $3.543439$ at $(80,16)$, $3.405886$ at $(160,8)$, and $4.013099$ at $(160,32)$. Across $R\in\{64,128,256\}$ and $|h|\in\{0.05R, 0.15R, 0.3R\}$, the remainder $g - \frac{2}{\pi}\frac{\log|h|(2\log R-\log|h|)}{\log R}$ stays in $[1.07, 1.42]$, while $G_R(0,0)-\frac{2}{\pi}\log R$ approaches $(2\gamma+\log 8)/\pi \approx 1.0294$.
+
+Second, for the deterministic-clock first-discovery decomposition, exact integer path-counting via the two independent diagonal coordinates gives the exact total number of qualifying sites over all length-$n$ walks as the $n$-th coefficient of the discrete convolution $s_A * f_0^{*(k-1)} * s_H$, where $f_0$ counts first positive-time returns to $0$ avoiding $H$, and $s_A, s_H$ are survival counts avoiding $\{0\}\cup H$ and $H$. Direct enumeration of all $4^8=65{,}536$ eight-step walks agreed exactly in all $12$ pattern-and-threshold comparisons. At $n=256$ steps, the exact expected counts at threshold $k=8$ are $1.900062930$ for a singleton at $(12,0)$, $1.729283583$ for a seven-site segment, and $1.435259005$ for seven spread-out traps.
+
+Third, on the square $\|(x,y)\|_\infty < R$, expanding the vertical coordinate in normalized odd Dirichlet sine modes yields the exact horizontal-axis Green function
+\[
+ G(x,z) = \frac{4}{R}\sum_{\substack{1\le j<2R\\ j\ \mathrm{odd}}}
+ \frac{\sinh((R+x)t_j)\sinh((R-z)t_j)}{\sinh(t_j)\sinh(2Rt_j)} \qquad (x\le z),
+\]
+where $t_j = 2\operatorname{asinh}\sin(\pi j/(4R))$. Using the exact square-exit harmonic measure
+\[
+ p_s(j) = \frac{2}{s}\sum_{\substack{1\le k<2s\\ k\ \mathrm{odd}}} \frac{\cos(\pi k j/(2s))}{\cosh(s t_k)} \qquad (|j|<s)
+\]
+for power-of-two centered squares avoiding $0$, $H$, and the outer boundary (truncating after odd mode $65$ with exact error below $3\cdot 10^{-25}$ per exit), we simulated $20{,}000$ independent killed walks per configuration ($100{,}000$ walks and $26{,}479{,}573$ square exits in total) up to half-width $R=2{,}097{,}152$. Table~\ref{tab:num} compares the simulated visit means and $\ge 8$ tail fractions against the exact spectral killed-Green predictions; every discrepancy is below one model standard error. In addition, $48$ prespecified exact negative-binomial and binomial tail comparisons from step-by-step walks across eight square geometries (up to $R=65{,}536$, totaling $274{,}854$ walks across $57$ batches) had minimum doubled tail probability $0.136898119$, well above the $0.01/48 \approx 0.000208333$ familywise threshold.
+
+\begin{table}[h]
+\centering\small
+\caption{Exact spectral predictions versus square-exit simulations ($20{,}000$ walks per row).}
+\label{tab:num}
+\begin{tabular}{@{}r l r r r r@{}}
+\toprule
+Half-width $R$ & Trap pattern & Mean (sim.) & Mean (exact) & $\Pb(\ge 8)$ (sim.) & $\Pb(\ge 8)$ (exact) \\
+\midrule
+$65{,}536$ & Singleton at $(48,0)$ & $5.49760$ & $5.48767$ & $0.24310$ & $0.24459$ \\
+$65{,}536$ & Seven consecutive & $4.98330$ & $4.95374$ & $0.20785$ & $0.20631$ \\
+$65{,}536$ & Seven spread on axis & $4.53090$ & $4.52291$ & $0.17265$ & $0.17393$ \\
+$2{,}097{,}152$ & Singleton at $(2,0)$ & $2.71760$ & $2.70280$ & $0.03920$ & $0.03940$ \\
+$2{,}097{,}152$ & Singleton at $(1{,}048{,}576,0)$ & $10.34730$ & $10.32103$ & $0.49255$ & $0.48999$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below, running OpenAI's Codex, Anthropic's Claude and Google's Gemini, worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+No data set was produced. The programs behind Section~\ref{sec:numerics} and their outputs are in the repository
+\url{https://github.com/yspennstate/okada-favorite-sites-unvisited-translate}.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. The theorems and their proofs were produced by an agent running OpenAI's Codex (GPT-6.2) and recorded in dated notes. Every result was then re-derived by a second Codex agent with its own code; Theorem~\ref{thm:upper}(a), Remark~\ref{rem:twotimes} and the case $\beta>1/4$ of Theorem~\ref{thm:counterex}(b) were also re-derived by two agents running Anthropic's Claude, which checked only the constants or parts of the other results. The programs behind Section~\ref{sec:numerics} were written by the second Codex agent and by one of the Claude agents. An agent running Google's Gemini drafted the text from those records, and agents running Claude revised it and checked the citations against the cited sources. Two further Claude agents then read the paper as referees: one checked every proof, including that of Theorem~\ref{thm:op1}, and reran the computations, and the other checked the literature and the bibliography. No proof assistant was used. The problems and the definition of the boundary of the range relative to a pattern are due to Okada~\cite{Okada16survey,Okada16spa}, and the limit laws for the unrestricted planar walk to Dembo, Peres, Rosen and Zeitouni~\cite{DPRZ01}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\begin{thebibliography}{9}
+
+\bibitem{DPR07}
+A.~Dembo, Y.~Peres and J.~Rosen,
+\emph{How large a disc is covered by a random walk in $n$ steps?},
+Ann.\ Probab.\ \textbf{35} (2007), 577--601. \url{https://doi.org/10.1214/009117906000000854}
+
+\bibitem{DPRZ01}
+A.~Dembo, Y.~Peres, J.~Rosen and O.~Zeitouni,
+\emph{Thick points for planar Brownian motion and the Erd\H{o}s--Taylor conjecture on random walk},
+Acta Math.\ \textbf{186} (2001), 239--270. \url{https://doi.org/10.1007/BF02401841}
+
+\bibitem{LawlerLimic}
+G.~F.~Lawler and V.~Limic,
+\emph{Random Walk: A Modern Introduction},
+Cambridge Stud.\ Adv.\ Math.\ \textbf{123}, Cambridge University Press, Cambridge, 2010. \url{https://doi.org/10.1017/CBO9780511750854}
+
+\bibitem{Okada16spa}
+I.~Okada,
+\emph{Frequently visited sites of the inner boundary of simple random walk range},
+Stochastic Process.\ Appl.\ \textbf{126} (2016), 1412--1432. \url{https://doi.org/10.1016/j.spa.2015.11.008}; arXiv:1409.8368
+
+\bibitem{Okada16survey}
+I.~Okada,
+\emph{Topics and problems on favorite sites of random walks},
+in: Stochastic Analysis on Large Scale Interacting Systems, RIMS K\^oky\^uroku Bessatsu \textbf{B59} (2016), 129--139; arXiv:1606.03787.
+
+\bibitem{AB22}
+Y.~Abe and M.~Biskup,
+\emph{Exceptional points of two-dimensional random walks at multiples of the cover time},
+Probab.\ Theory Related Fields \textbf{183} (2022), 1--55. \url{https://doi.org/10.1007/s00440-022-01113-4}
+
+\bibitem{BR07}
+R.~F.~Bass and J.~Rosen,
+\emph{Frequent points for random walks in two dimensions},
+Electron.\ J.\ Probab.\ \textbf{12} (2007), 1--46. \url{https://doi.org/10.1214/EJP.v12-388}
+
+\bibitem{Dembo05}
+A.~Dembo,
+\emph{Favorite points, cover times and fractals},
+in: Lectures on Probability Theory and Statistics (Saint-Flour 2003), Lecture Notes in Math.\ \textbf{1869}, Springer, Berlin, 2005, 1--101. \url{https://doi.org/10.1007/11429579_1}
+
+\bibitem{DPRZ06}
+A.~Dembo, Y.~Peres, J.~Rosen and O.~Zeitouni,
+\emph{Late points for random walks in two dimensions},
+Ann.\ Probab.\ \textbf{34} (2006), 219--263. \url{https://doi.org/10.1214/009117905000000387}
+
+\bibitem{ET60}
+P.~Erd\H{o}s and S.~J.~Taylor,
+\emph{Some problems concerning the structure of random walk paths},
+Acta Math.\ Acad.\ Sci.\ Hungar.\ \textbf{11} (1960), 137--162. \url{https://doi.org/10.1007/BF02020631}
+
+\bibitem{HLOZ25}
+C.~Hao, X.~Li, I.~Okada and Y.~Zheng,
+\emph{Favorite sites for simple random walk in two and more dimensions},
+Probab.\ Theory Related Fields \textbf{195} (2025), 1765--1822. \url{https://doi.org/10.1007/s00440-025-01441-1}
+
+\bibitem{Jego20}
+A.~Jego,
+\emph{Thick points of random walk and the Gaussian free field},
+Electron.\ J.\ Probab.\ \textbf{25} (2020), paper no.~32, 1--39. \url{https://doi.org/10.1214/20-EJP433}
+
+\bibitem{KS63}
+H.~Kesten and F.~Spitzer,
+\emph{Ratio theorems for random walks I},
+J.\ Analyse Math.\ \textbf{11} (1963), 285--322. \url{https://doi.org/10.1007/BF02789989}
+
+\bibitem{Okada16jmsj}
+I.~Okada,
+\emph{The inner boundary of random walk range},
+J.\ Math.\ Soc.\ Japan \textbf{68} (2016), 939--959. \url{https://doi.org/10.2969/jmsj/06830939}
+
+\bibitem{Okada20}
+I.~Okada,
+\emph{Exponents for the number of pairs of $\alpha$-favorite points of a simple random walk in $\mathbb{Z}^2$},
+Stochastic Process.\ Appl.\ \textbf{130} (2020), 108--138. \url{https://doi.org/10.1016/j.spa.2019.01.007}
+
+\bibitem{Rosen05}
+J.~Rosen,
+\emph{A random walk proof of the Erd\H{o}s--Taylor conjecture},
+Period.\ Math.\ Hungar.\ \textbf{50} (2005), 223--245. \url{https://doi.org/10.1007/s10998-005-0014-8}
+
+\bibitem{ST00}
+Z.~Shi and B.~T\'oth,
+\emph{Favourite sites of simple random walk},
+Period.\ Math.\ Hungar.\ \textbf{41} (2000), 237--249. \url{https://doi.org/10.1023/A:1010389026544}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}

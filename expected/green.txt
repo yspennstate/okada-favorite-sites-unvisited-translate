@@ -1,0 +1,4 @@
+R=80 |h|=4  G00=3.8214 (2/pi)logR+k0=3.8191  G0h=1.9134 (2/pi)log(R/h)=1.9071  g_formula=2.862927 g_direct=2.862927  leading=1.4859
+R=80 |h|=16  G00=3.8214 (2/pi)logR+k0=3.8191  G0h=1.0272 (2/pi)log(R/h)=1.0246  g_formula=3.543439 g_direct=3.543439  leading=2.4134
+R=160 |h|=8  G00=4.2616 (2/pi)logR+k0=4.2603  G0h=1.9092 (2/pi)log(R/h)=1.9071  g_formula=3.405886 g_direct=3.405886  leading=2.1052
+R=160 |h|=32  G00=4.2616 (2/pi)logR+k0=4.2603  G0h=1.0259 (2/pi)log(R/h)=1.0246  g_formula=4.013099 g_direct=4.013099  leading=2.9060

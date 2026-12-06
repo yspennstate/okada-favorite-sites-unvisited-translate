@@ -1,0 +1,7 @@
+First-discovery formula agrees for 20 integer counts over all 4^7 paths.
+Sweep witness implication verified for 6884 qualifying path-offset pairs.
+beta  uniform_lower  cluster_lower  seven_separated_upper  singleton_upper
+0.050  0.03183099     0.05314952     0.03630722            0.06047888
+0.125  0.07957747     0.11168113     0.09042894            0.13926058
+0.200  0.12732395     0.15705202     0.14393143            0.20371833
+0.250  0.15915494     0.18357351     0.17904931            0.23873241
