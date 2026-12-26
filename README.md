@@ -6,7 +6,7 @@ Yitzchak Shmalo
 
 For simple random walk on Z^2 and a finite set H of forbidden offsets, M_H(n) is the largest local time at time n among visited sites x whose translate x + H is unvisited. The paper answers Okada's first open problem in dimension two and his second in its deterministic-time form. For fixed or subpolynomial admissible patterns, M_{H_n}(n)/(b_{H_n} log n) tends to 1 almost surely, with b_H = 1/(-log P_0(T_0^+ < T_H)). For offsets in the annulus (n^beta, 2n^beta] with 0 < beta < 1/2, it proves the upper bound 4 beta (1 - beta)/pi (in probability and almost surely along dyadic times), the sharp uniform lower bound 2 beta/pi, the exact value 1/pi when the offsets grow at least like n^(1/2), and that the normalized maximum need not converge.
 
-`main.tex` and `main.pdf` are the paper. None of the computations below is used in the proofs; they are the finite-size checks of Section 6.
+`main.tex` and [`main.pdf`](main.pdf) are the paper. None of the computations below is used in the proofs; they are the finite-size checks of Section 6.
 
 ## Computations
 
